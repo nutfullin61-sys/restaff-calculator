@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<!-- saved from url=(0143)file:///C:/Users/admin/Downloads/%D0%9A%D0%B0%D0%BB%D1%8C%D0%BA%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D0%B2%D1%8B%D0%BF%D0%BB%D0%B0%D1%82_5.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор выплат — ReStaff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Калькулятор выплат — ReStaff_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:         #f0f0f8;
+    --surface:    #ffffff;
+    --surface2:   #f5f5fb;
+    --border:     #e4e4ef;
+    --border2:    #d0d0e4;
+    --accent:     #6b5ce7;
+    --accent-h:   #5a4dd0;
+    --accent-bg:  #efeffc;
+    --accent-txt: #4a3cc0;
+    --text:       #1a1a2e;
+    --text2:      #6b6b88;
+    --text3:      #a0a0bc;
+    --mono:       'JetBrains Mono', monospace;
+    --sans:       'Inter', sans-serif;
+    --r:          8px;
+    --r-lg:       12px;
+    --shadow:     0 1px 3px rgba(80,70,180,0.07), 0 4px 16px rgba(80,70,180,0.06);
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Nav ── */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 62px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    text-decoration: none;
+  }
+  .logo-re {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .logo-staff {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .nav-pill {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-txt);
+    background: var(--accent-bg);
+    border: 1px solid #d8d4f8;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.02em;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--r);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .nav-btn:hover { background: var(--accent-h); }
+
+  /* ── Page ── */
+  .page {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 0;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-txt);
+    background: var(--accent-bg);
+    border: 1px solid #d8d4f8;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: var(--text2);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* ── Tabs ── */
+  .tabs-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    padding: 4px;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .tab {
+    padding: 8px 20px;
+    border: none;
+    border-radius: var(--r);
+    background: transparent;
+    color: var(--text2);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(107,92,231,0.3);
+  }
+  .tab:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+  /* ── Grid ── */
+  .top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.375rem;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+  .sep { height: 1px; background: var(--border); margin: 1rem 0; }
+
+  /* ── Amount input ── */
+  .field { margin-bottom: 1rem; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .field-wrap { position: relative; }
+  .field-wrap input {
+    width: 100%;
+    padding: 12px 46px 12px 16px;
+    border: 1.5px solid var(--border2);
+    border-radius: var(--r);
+    background: var(--surface2);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: textfield;
+  }
+  .field-wrap input::-webkit-inner-spin-button,
+  .field-wrap input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .field-wrap input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(107,92,231,0.12);
+    background: #fff;
+  }
+  .field-unit {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--text3);
+    pointer-events: none;
+    font-family: var(--mono);
+  }
+
+  /* ── Rate rows ── */
+  .rate-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .rate-row:last-child { margin-bottom: 0; }
+  .rate-name {
+    flex: 1;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.5;
+  }
+  .rate-sub { font-size: 11px; color: var(--text3); display: block; }
+  .rate-iw {
+    position: relative;
+    width: 80px;
+    flex-shrink: 0;
+  }
+  .rate-iw input {
+    width: 100%;
+    padding: 6px 22px 6px 8px;
+    border: 1.5px solid var(--border2);
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: right;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: textfield;
+  }
+  .rate-iw input::-webkit-inner-spin-button,
+  .rate-iw input::-webkit-outer-spin-button { -webkit-appearance: none; }
+  .rate-iw input:disabled { opacity: 0.4; cursor: not-allowed; background: var(--bg); }
+  .rate-iw input:focus:not(:disabled) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(107,92,231,0.12);
+    background: #fff;
+  }
+  .rate-iw .pct {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--text3);
+    pointer-events: none;
+  }
+  .editable-badge {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-txt);
+    background: var(--accent-bg);
+    border: 1px solid #d8d4f8;
+    border-radius: 4px;
+    padding: 1px 5px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  /* ── Breakdown ── */
+  .bsection { margin-bottom: 0.75rem; }
+  .bsection:last-child { margin-bottom: 0; }
+  .bsection-title {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding-bottom: 7px;
+    margin-bottom: 2px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .brow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .brow:last-child { border-bottom: none; }
+  .bl { color: var(--text2); }
+  .bv { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--text); }
+
+  /* ── Compare table ── */
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .compare-head {
+    display: grid;
+    grid-template-columns: 1fr 175px 175px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 1.375rem;
+  }
+  .compare-head span {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    text-align: right;
+  }
+  .compare-head span:first-child { text-align: left; }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 175px 175px;
+    padding: 12px 1.375rem;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+    transition: background 0.1s;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row:hover { background: var(--surface2); }
+  .compare-row.hl {
+    background: linear-gradient(90deg, var(--accent-bg) 0%, #f0effe 100%);
+  }
+  .cn { font-size: 13px; color: var(--text2); }
+  .cn strong { color: var(--text); font-weight: 600; }
+  .cv {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .compare-row.hl .cv { color: var(--accent-txt); font-weight: 600; }
+
+  /* ── Footer ── */
+  .page-footer {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text3);
+  }
+
+  @media (max-width: 620px) {
+    .top-grid { grid-template-columns: 1fr; }
+    .compare-head, .compare-row { grid-template-columns: 1fr 130px 130px; }
+    .hero h1 { font-size: 26px; }
+    nav { padding: 0 1rem; }
+    .nav-pill { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://restaff.tech/" target="_blank">
+    <span class="logo-re">RE</span><span class="logo-staff">STAFF</span>
+  </a>
+
+</nav>
+
+<div class="page">
+
+  <div class="hero">
+    <span class="hero-eyebrow">Инструмент расчёта</span>
+    <h1>Калькулятор выплат</h1>
+    <p>Сравните стоимость выплаты для физического лица и самозанятого с учётом всех налогов и комиссий</p>
+  </div>
+
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="setMode(&#39;from_hands&#39;)" id="tab-from_hands">Из суммы на руки</button>
+      <button class="tab" onclick="setMode(&#39;from_full&#39;)" id="tab-from_full">Из финальной суммы с НДС</button>
+    </div>
+  </div>
+
+  <div class="top-grid">
+
+    <!-- Params -->
+    <div class="card">
+      <p class="card-title">Параметры расчёта</p>
+      <div class="field">
+        <label id="amount-label">Выплата на руки</label>
+        <div class="field-wrap">
+          <input type="number" id="amount" value="100000" min="0" step="1000" oninput="calc()">
+          <span class="field-unit">₽</span>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+      <p class="card-title" style="margin-bottom:0.75rem;">Налоговые ставки</p>
+
+      <div class="rate-row">
+        <span class="rate-name">НДФЛ <span class="rate-sub">физ. лицо</span></span>
+        <div class="rate-iw">
+          <input type="number" id="rate-ndfl" value="13" min="0" max="99" step="0.1" oninput="calc()" disabled="">
+          <span class="pct">%</span>
+        </div>
+      </div>
+      <div class="rate-row">
+        <span class="rate-name">НПД <span class="rate-sub">самозанятый</span></span>
+        <div class="rate-iw">
+          <input type="number" id="rate-npd" value="6" min="0" max="99" step="0.1" oninput="calc()" disabled="">
+          <span class="pct">%</span>
+        </div>
+      </div>
+      <div class="rate-row">
+        <span class="rate-name">
+          Вознаграждение Restaff
+          <span class="editable-badge">редактировать</span>
+        </span>
+        <div class="rate-iw">
+          <input type="number" id="rate-restaff" value="4.2" min="0" max="99" step="0.1" oninput="calc()">
+          <span class="pct">%</span>
+        </div>
+      </div>
+      <div class="rate-row">
+        <span class="rate-name">НДС</span>
+        <div class="rate-iw">
+          <input type="number" id="rate-nds" value="22" min="0" max="99" step="0.1" oninput="calc()" disabled="">
+          <span class="pct">%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breakdown -->
+    <div class="card">
+      <p class="card-title">Расшифровка затрат</p>
+
+      <div class="bsection">
+        <div class="bsection-title">Физическое лицо</div>
+        <div class="brow"><span class="bl">НДФЛ (13%)</span><span class="bv" id="bd-fl-ndfl">14&nbsp;942,53 ₽</span></div>
+        <div class="brow"><span class="bl">Вознаграждение Restaff</span><span class="bv" id="bd-fl-restaff">5&nbsp;039,23 ₽</span></div>
+        <div class="brow"><span class="bl">НДС</span><span class="bv" id="bd-fl-nds">26&nbsp;395,99 ₽</span></div>
+      </div>
+
+      <div class="sep" style="margin:0.75rem 0;"></div>
+
+      <div class="bsection">
+        <div class="bsection-title">Самозанятый (СМЗ)</div>
+        <div class="brow"><span class="bl">НПД (6%)</span><span class="bv" id="bd-smz-npd">6&nbsp;382,98 ₽</span></div>
+        <div class="brow"><span class="bl">Вознаграждение Restaff</span><span class="bv" id="bd-smz-restaff">4&nbsp;663,97 ₽</span></div>
+        <div class="brow"><span class="bl">НДС</span><span class="bv" id="bd-smz-nds">24&nbsp;430,33 ₽</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Compare -->
+  <div class="compare-card">
+    <div class="compare-head">
+      <span>Итоговые суммы</span>
+      <span>Физ. лицо</span>
+      <span>Самозанятый</span>
+    </div>
+    <div class="compare-row">
+      <span class="cn">Выплата на руки</span>
+      <span class="cv" id="c-fl-hands">100&nbsp;000,00 ₽</span>
+      <span class="cv" id="c-smz-hands">100&nbsp;000,00 ₽</span>
+    </div>
+    <div class="compare-row hl">
+      <span class="cn"><strong>Финальная сумма с НДС</strong></span>
+      <span class="cv" id="c-fl-nds">146&nbsp;377,75 ₽</span>
+      <span class="cv" id="c-smz-nds">135&nbsp;477,28 ₽</span>
+    </div>
+    <div class="compare-row">
+      <span class="cn">Финальная сумма без НДС</span>
+      <span class="cv" id="c-fl-nonds">119&nbsp;981,76 ₽</span>
+      <span class="cv" id="c-smz-nonds">111&nbsp;046,95 ₽</span>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Расчёт носит информационный характер</span>
+    <span id="footer-date">1 июня 2026 г.</span>
+  </div>
+
+</div>
+
+<script>
+  document.getElementById('footer-date').textContent =
+    new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  let mode = 'from_hands';
+
+  function setMode(m) {
+    mode = m;
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + m).classList.add('active');
+    document.getElementById('amount-label').textContent =
+      m === 'from_hands' ? 'Выплата на руки' : 'Финальная сумма с НДС';
+    calc();
+  }
+
+  function fmt(n) {
+    return n.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';
+  }
+
+  function rates() {
+    return {
+      ndfl:    parseFloat(document.getElementById('rate-ndfl').value)    / 100 || 0,
+      npd:     parseFloat(document.getElementById('rate-npd').value)     / 100 || 0,
+      restaff: parseFloat(document.getElementById('rate-restaff').value) / 100 || 0,
+      nds:     parseFloat(document.getElementById('rate-nds').value)     / 100 || 0,
+    };
+  }
+
+  function calcFromHands(hands, taxRate, r) {
+    const base     = hands / (1 - taxRate);
+    const tax      = base - hands;
+    const restaff  = base * r.restaff / (1 - r.restaff);
+    const subtotal = base + restaff;
+    const nds      = subtotal * r.nds;
+    return { hands, tax, restaff, nds, totalWithNDS: subtotal + nds, totalWithoutNDS: subtotal };
+  }
+
+  function calcFromFull(totalWithNDS, taxRate, r) {
+    const subtotal = totalWithNDS / (1 + r.nds);
+    const nds      = totalWithNDS - subtotal;
+    const base     = subtotal * (1 - r.restaff);
+    const restaff  = subtotal - base;
+    const tax      = base * taxRate;
+    const hands    = base * (1 - taxRate);
+    return { hands, tax, restaff, nds, totalWithNDS, totalWithoutNDS: subtotal };
+  }
+
+  function calc() {
+    const val = parseFloat(document.getElementById('amount').value) || 0;
+    const r   = rates();
+
+    let fl, smz;
+    if (mode === 'from_hands') {
+      fl  = calcFromHands(val, r.ndfl, r);
+      smz = calcFromHands(val, r.npd,  r);
+    } else {
+      fl  = calcFromFull(val, r.ndfl, r);
+      smz = calcFromFull(val, r.npd,  r);
+    }
+
+    document.getElementById('bd-fl-ndfl').textContent     = fmt(fl.tax);
+    document.getElementById('bd-fl-restaff').textContent  = fmt(fl.restaff);
+    document.getElementById('bd-fl-nds').textContent      = fmt(fl.nds);
+
+    document.getElementById('bd-smz-npd').textContent     = fmt(smz.tax);
+    document.getElementById('bd-smz-restaff').textContent = fmt(smz.restaff);
+    document.getElementById('bd-smz-nds').textContent     = fmt(smz.nds);
+
+    document.getElementById('c-fl-hands').textContent  = fmt(fl.hands);
+    document.getElementById('c-smz-hands').textContent = fmt(smz.hands);
+    document.getElementById('c-fl-nds').textContent    = fmt(fl.totalWithNDS);
+    document.getElementById('c-smz-nds').textContent   = fmt(smz.totalWithNDS);
+    document.getElementById('c-fl-nonds').textContent  = fmt(fl.totalWithoutNDS);
+    document.getElementById('c-smz-nonds').textContent = fmt(smz.totalWithoutNDS);
+  }
+
+  calc();
+</script>
+
+
+</body></html>
